@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+    <div class="logo-title">
+    <img src="assets/images/logoexp.png" alt="Globe Logo">
+    <div>
+    <h1>Country Explorer</h1>
+     <p>Explore information about countries around the world</p>
+
+     </div> </div>
+    <button class="favorites-btn">Favorites</button>
+    </header>
+
+    <main>
+
+        <section class="search-section">
+
+            <input type="text"  id="search" placeholder="Search countries...">
+
+            <select id="region">
+                <option value="all">All Regions</option>
+                <option>Africa</option>
+                <option>Americas</option>
+                <option>Asia</option>
+                <option>Europe</option>
+                <option>Oceania</option>
+            </select>
+
+        </section>
+
+        <section class="countries">
+
+            <h2>All Countries</h2>
+
+            <div class="cards-container" id="class-container">
+
+                <article class="country-card">
+
+                    <img class="flag" src="assets/images/flag_france.jpg" alt="France Flag" >
+
+                    <button class="favorite">❤️
+                        <span id="favorites-count">0</span>
+                    </button>
+
+                    <h3>France</h3>
+
+                    <p><strong>Capital:</strong> Paris</p>
+
+                    <p><strong>Population:</strong> 68,042,591</p>
+
+                    <p><strong>Region:</strong> Europe</p>
+
+                    <button class="details-btn">
+                        View Details →
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="pagination">
+
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>...</button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
