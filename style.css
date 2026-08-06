@@ -158,6 +158,11 @@ main {
     margin-bottom:20px;
 
 }
+.flag {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
 
 .country-card h3 {
     font-size: 24px;
