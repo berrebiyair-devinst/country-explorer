@@ -23,20 +23,59 @@ async function getCountries() {
         return [];
     }
 }
-const cardsContainer = document.getElementById("cards-container");
-getCountries().then((countries) => {
-    countries.forEach((country) => {
-        cardsContainer.innerHTML +=
 
-       ` <article class="country-card">
-           <img class="flag" src="${country.flags.svg}" alt="Flag of ${country.name}" />
+const cardsContainer = document.getElementById("cards-container");
+const searchInput = document.getElementById("search");
+const regionSelect = document.getElementById("region");
+
+
+function displayCountries(countries) {
+    cardsContainer.innerHTML = "";
+
+    if (countries.length === 0) {
+        cardsContainer.innerHTML = "<p>No countries found</p>";
+        return;
+    }
+
+    countries.forEach((country) => {
+        cardsContainer.innerHTML += `
+        <article class="country-card">
+            <img class="flag" src="${country.flags.svg}" alt="Flag of ${country.name}">
             <h3>${country.name}</h3>
-            <p>Capital: ${country.capital}</p>
+            <p>Capital: ${country.capital || "No capital"}</p>
             <p>Region: ${country.region}</p>
             <p>Population: ${country.population.toLocaleString()}</p>
-        </article>`;
+        </article>
+        `;
     });
-    console.log(countries);
+}
+
+
+getCountries().then((countries) => {
+
+    displayCountries(countries);
+
+    function applyFilters() {
+        const search = searchInput.value.toLowerCase();
+        const selectedRegion = regionSelect.value;
+
+        let filteredCountries = countries;
+
+        if (search) {
+            filteredCountries = filteredCountries.filter((country) =>
+                country.name.toLowerCase().includes(search)
+            );
+        }
+
+        if (selectedRegion !== "all") {
+            filteredCountries = filteredCountries.filter((country) =>
+                country.region === selectedRegion
+            );
+        }
+
+        displayCountries(filteredCountries);
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    regionSelect.addEventListener("change", applyFilters);
 });
-
-
