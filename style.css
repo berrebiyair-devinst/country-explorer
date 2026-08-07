@@ -172,6 +172,17 @@ main {
 .country-card p {
     margin-bottom: 12px;
 }
+#favorites-btn {
+    padding: 15px 25px;
+    font-size: 18px;
+
+    border-radius: 10px;
+    border: 1px solid lightgray;
+
+    background: white;
+
+    cursor: pointer;
+}
 
 .favorite {
     position: absolute;
@@ -208,7 +219,27 @@ main {
 
 }
 
+.details-button {
 
+    width:100%;
+
+    margin-top:20px;
+
+    padding:14px;
+
+    font-size:17px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#eef4ff;
+
+    color:#2563eb;
+
+    cursor:pointer;
+
+}
 
 .pagination {
     display: flex;
@@ -228,11 +259,10 @@ main {
     cursor: pointer;
 }
 
-.pagination button:first-child {
+.pagination button.active {
     background-color: #2563eb;
     color: white;
 }
-
 
 /* RESPONSIVE */
 
@@ -270,4 +300,27 @@ main {
     .logo-title h1 {
         font-size: 30px;
     }
+}
+
+.details-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    justify-content: center;
+    align-items: center;
+}
+
+.details-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 500px;
+    max-width: 90%;
 }

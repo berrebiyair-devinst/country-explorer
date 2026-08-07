@@ -18,7 +18,7 @@
      <p>Explore information about countries around the world</p>
 
      </div> </div>
-    <button class="favorites-btn">Favorites</button>
+    <button id="favorites-btn">Favorites</button>
     </header>
 
     <main>
@@ -71,7 +71,7 @@
 
         </section>
 
-        <section class="pagination">
+        <section class="pagination" id="pagination">
 
             <button>1</button>
             <button>2</button>
@@ -81,7 +81,12 @@
         </section>
 
     </main>
-
+<div id="details-modal" class="details-modal">
+    <div class="details-content">
+        <button id="close-details">X</button>
+        <div id="details-info"></div>
+    </div>
+</div>
     <script src="script.js"></script>
 
 </body>
