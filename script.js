@@ -11,10 +11,13 @@ async function getCountries() {
         }
 
         const countries = await response.json();
+        const filteredCountries = countries.filter((country) =>
+            country.name !== "Palestine, State of"
+        );
 
         loadingElement.textContent = "";
 
-        return countries;
+        return filteredCountries;
 
     } catch (error) {
         loadingElement.textContent = "Error loading countries.";
